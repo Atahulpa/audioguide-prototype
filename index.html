@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audioguide — prototype</title>
+<meta name="theme-color" content="#2B4ACB">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <button id="back" class="icon" aria-label="Retour" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+  </button>
+  <div class="brand">
+    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></span>
+    Audioguide
+  </div>
+  <label class="lang">
+    <span class="sr">Langue du commentaire</span>
+    <select id="lang"></select>
+  </label>
+</header>
+
+<main>
+  <!-- Accueil -->
+  <section id="v-home" class="view">
+    <h1>Paris, raconté dans votre langue</h1>
+    <p class="lead">Île de la Cité, Marais et Louvre. Les récits viennent uniquement de sources vérifiées, et l'IA tourne sur votre téléphone.</p>
+    <div class="hero">
+      <div>
+        <div class="kicker">Pack téléchargé</div>
+        <div class="big" id="pack-count">…</div>
+      </div>
+      <button id="go-city" class="primary">Commencer la visite à pied</button>
+    </div>
+    <div class="grid2">
+      <label class="tile" for="photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span>Photographier une œuvre ou une façade</span>
+      </label>
+      <button id="go-qr" class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+        <span>QR codes du musée (à imprimer)</span>
+      </button>
+    </div>
+    <input id="photo" type="file" accept="image/*" capture="environment" class="sr">
+    <details class="settings">
+      <summary>Réglages de l'IA locale</summary>
+      <label class="row">Modèle de récit
+        <select id="model">
+          <option value="qwen">Léger : Qwen2.5 0,5B (~0,8 Go)</option>
+          <option value="gemma">Standard : Gemma 3 1B (~0,9 Go)</option>
+        </select>
+      </label>
+      <label class="row"><input type="checkbox" id="use-ai" checked> Raconter avec l'IA (sinon : lecture du texte source)</label>
+      <p class="muted" id="device">Détection du processeur graphique…</p>
+    </details>
+    <h2>Œuvres du Louvre</h2>
+    <ul id="art-list" class="cards"></ul>
+  </section>
+
+  <!-- Mode ville -->
+  <section id="v-city" class="view" hidden>
+    <div class="status-row">
+      <label class="switch"><input type="checkbox" id="auto" checked> Lecture automatique à l'approche</label>
+      <span id="gps-state" class="muted">GPS…</span>
+    </div>
+    <svg id="map" viewBox="0 0 360 300" role="img" aria-label="Carte des lieux racontés autour de vous"></svg>
+    <div class="sim">
+      <label for="sim">Simuler ma position (test sans GPS)</label>
+      <select id="sim"><option value="">GPS réel</option></select>
+      <button id="walk" class="ghost">Simuler une promenade</button>
+    </div>
+    <h2>Autour de vous</h2>
+    <ul id="near" class="cards"></ul>
+  </section>
+
+  <!-- Fiche + lecteur -->
+  <section id="v-item" class="view" hidden>
+    <img id="it-img" alt="">
+    <div class="kicker" id="it-kicker"></div>
+    <h1 id="it-name"></h1>
+    <div class="player">
+      <button id="play" class="round" aria-label="Lecture">
+        <svg viewBox="0 0 24 24" aria-hidden="true" id="play-ic"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="pstate">
+        <div id="p-label">Prêt</div>
+        <div class="progress"><div id="p-bar"></div></div>
+      </div>
+      <button id="rate" class="ghost small">1,0×</button>
+    </div>
+    <p id="it-note" class="muted"></p>
+    <div id="it-text" class="story"></div>
+    <h2>Sources vérifiées</h2>
+    <ul id="it-src" class="chips"></ul>
+    <button id="report" class="link danger">Signaler une erreur</button>
+  </section>
+
+  <!-- Résultat photo -->
+  <section id="v-photo" class="view" hidden>
+    <img id="ph-img" alt="Votre photo">
+    <p id="ph-state" class="muted">Analyse sur le téléphone…</p>
+    <ul id="ph-res" class="cards"></ul>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

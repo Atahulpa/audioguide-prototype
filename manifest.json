@@ -1,0 +1,10 @@
+{
+  "name": "Audioguide — prototype",
+  "short_name": "Audioguide",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F5F5F2",
+  "theme_color": "#2B4ACB",
+  "lang": "fr",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}]
+}

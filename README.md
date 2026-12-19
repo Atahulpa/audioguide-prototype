@@ -1,5 +1,7 @@
 # Audioguide universel : prototype
 
+**En ligne :** https://atahulpa.github.io/audioguide-prototype/ (QR codes : `qr.html`)
+
 Web app mobile (PWA). Les récits viennent d'un **pack de contenu sourcé**, et l'IA tourne **sur le téléphone**. Aucune API ni aucun serveur d'IA n'est utilisé.
 
 ## Ce que fait le prototype
